@@ -2,6 +2,23 @@
 
 Decision, September 24, 2026: retain email/password sign-in and confirm new accounts with a code entered inside the app. Apple and Google sign-in remain available. Email signup no longer depends on opening a magic link.
 
+## Current sending setup (December 2, 2026) — read this first
+
+All Emotionary auth email (signup codes, password reset codes) goes Supabase Auth → Resend SMTP.
+
+| Setting | Value |
+| --- | --- |
+| Resend account | **support@emotionarybook.com** (team "emotionarybook") |
+| Sending domain | **mail.emotionarybook.com** (Verified, North Virginia, tracking off) |
+| Sender | Emotionary <accounts@mail.emotionarybook.com> |
+| SMTP host / port | smtp.resend.com / 465 |
+| SMTP password | Resend API key "Emotionary Supabase Auth" (sending access, mail.emotionarybook.com only), entered by the owner in Supabase |
+| DNS (Namecheap) | TXT `resend._domainkey.mail`, CNAME `rsend.mail` → rsend.forge.rmta.net, CNAME `send.mail` → send.forge.rmta.net |
+
+The September setup (auth.emotionarybook.com) lived in a Resend account nobody could log into, so it was replaced. Its DNS records (`*.auth`) are unused now and can be removed later. contact@zenfulcove.com's Resend account holds zenfulnote.com only (Zenfulnote, separate company).
+
+Saving the Supabase SMTP form also saves whatever is in the Password box: only save with a fresh Resend key pasted in, then send a test reset (`POST /auth/v1/recover`) and check Resend → Emails shows Delivered.
+
 ## Findings
 
 - The production Supabase project is `zqrdwqvkofhxfxkondmx` (Emotionary). Its public Auth settings confirm email signup is enabled and email confirmation is required. Apple and Google providers are enabled.
