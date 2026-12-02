@@ -18,6 +18,8 @@ All Emotionary auth email (signup codes, password reset codes) goes Supabase Aut
 
 The September setup (auth.emotionarybook.com) lived in a Resend account nobody could log into, so it was replaced. Its DNS records (`*.auth`) are unused now and can be removed later. contact@zenfulcove.com's Resend account holds zenfulnote.com only (Zenfulnote, separate company).
 
+Marketing lists sync automatically: the `sync-marketing-contacts` Edge Function (pg_cron at :07, :22, :37, :52) adds new accounts to the Resend segment "App users" and new waitlist sign-ups to "Launch waitlist", unsubscribes anyone who turns marketing email off in the app or unsubscribes from the waitlist, and removes deleted accounts. It never re-subscribes someone who unsubscribed in Resend. Needs the Supabase Edge Function secret `RESEND_API_KEY` (Resend key "Emotionary contact sync", Full access). State lives in `marketing_contact_sync`; `select * from marketing_sync_changes()` shows what is still pending. Internal test accounts, unconfirmed emails and typo domains are excluded in `marketing_desired_contacts()`.
+
 Saving the Supabase SMTP form also saves whatever is in the Password box: only save with a fresh Resend key pasted in, then send a test reset (`POST /auth/v1/recover`) and check Resend → Emails shows Delivered.
 
 ## Findings
