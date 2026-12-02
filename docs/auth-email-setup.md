@@ -14,6 +14,7 @@ All Emotionary auth email (signup codes, password reset codes) goes Supabase Aut
 | SMTP host / port | smtp.resend.com / 465 |
 | SMTP password | Resend API key "Emotionary Supabase Auth" (sending access, mail.emotionarybook.com only), entered by the owner in Supabase |
 | DNS (Namecheap) | TXT `resend._domainkey.mail`, CNAME `rsend.mail` → rsend.forge.rmta.net, CNAME `send.mail` → send.forge.rmta.net |
+| Marketing domain | **news.emotionarybook.com** in the same Resend account (TXT `resend._domainkey.news`, CNAME `rsend.news`, CNAME `send.news`). Keep marketing off mail.emotionarybook.com so spam complaints never touch sign-in codes. |
 
 The September setup (auth.emotionarybook.com) lived in a Resend account nobody could log into, so it was replaced. Its DNS records (`*.auth`) are unused now and can be removed later. contact@zenfulcove.com's Resend account holds zenfulnote.com only (Zenfulnote, separate company).
 
