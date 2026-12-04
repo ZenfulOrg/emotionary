@@ -40,9 +40,9 @@ export const GOOGLE_WEB_CLIENT_ID =
  * meant to ship inside the app; they are not secrets. Empty turns Meta off.
  * The native SDK reads them from app.json (react-native-fbsdk-next plugin).
  */
-export const META_APP_ID = '';
+export const META_APP_ID = '1197983309323917';
 
-export const syncEnabled =SUPABASE_URL.length > 0 && SUPABASE_PUBLISHABLE_KEY.length > 0;
+export const syncEnabled = SUPABASE_URL.length > 0 && SUPABASE_PUBLISHABLE_KEY.length > 0;
 
 /**
  * RevenueCat public SDK keys (safe to ship; they are write-only identifiers).

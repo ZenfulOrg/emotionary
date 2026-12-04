@@ -232,8 +232,8 @@
       [
         "react-native-fbsdk-next",
         {
-          "appID": "META_APP_ID",
-          "clientToken": "META_CLIENT_TOKEN",
+          "appID": "1197983309323917",
+          "clientToken": "49d82c9920b344310bdefd46ebd2c534",
           "displayName": "Emotionary",
           "isAutoInitEnabled": false,
           "autoLogAppEventsEnabled": true,

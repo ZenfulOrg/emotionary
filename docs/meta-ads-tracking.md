@@ -9,7 +9,7 @@ be measured and optimized for signups and purchases.
 | --- | --- |
 | Business portfolio | Emotionary (1844135413504634) |
 | Ad account | Emotionary (2039866396706147) |
-| Meta app | "Emotionary", use case "Create & manage app ads with Meta Ads Manager", contact support@emotionarybook.com |
+| Meta app | "Emotionary", app id 1197983309323917, use case "Create & manage app ads with Meta Ads Manager", contact support@emotionarybook.com |
 | App id / client token | `META_APP_ID` in `src/config.ts` and the `react-native-fbsdk-next` entry in `app.json` |
 
 Keep this separate from the Zenfulnote, Zenfulcove and ThoughtSpace apps and
@@ -46,15 +46,21 @@ SKAdNetwork, ids added by the SDK's config plugin). Android has no prompt.
 
 ## One-time setup outside the code
 
-1. Meta app: fill in `META_APP_ID` (config.ts) and `appID` / `clientToken`
-   (app.json). Client token: App settings, Advanced, Security.
-2. Meta app settings: add the iOS platform (bundle id `com.nowdrops.emotionary`,
-   App Store id) and Android platform (package `com.emotionary.app`, class
-   `com.emotionary.app.MainActivity`, key hashes for Play signing and upload).
-3. Turn off automatic in-app purchase logging in the Meta app (App Events
-   settings), because RevenueCat sends purchases. Otherwise purchases count twice.
-4. Link the Meta app to ad account 2039866396706147 (Business settings, Apps,
-   Connected assets), so it can be chosen in App promotion campaigns.
+Done on December 4, 2026:
+
+- App id and client token are in `src/config.ts` and `app.json`.
+- iOS platform: bundle id `com.nowdrops.emotionary`, App Store id 6803190171.
+  Android platform: Google Play, package `com.emotionary.app`, class
+  `com.emotionary.app.MainActivity`.
+- Meta's own automatic purchase logging is OFF on iOS and Android, because
+  RevenueCat sends purchases. Leave it off, or purchases count twice.
+- Ad account 2039866396706147 is an authorized ad account of the app.
+- Privacy policy, terms and account deletion URLs (emotionarybook.com), category
+  Education.
+
+Still to do:
+
+4. Publish the Meta app (Publish page), so events from real users are accepted.
 5. RevenueCat (project Emotionary): Integrations, Meta Ads. Paste the Meta app id
    and the app secret, map trial start to `StartTrial`, initial purchase to
    `Subscribe` / `Purchase`.
