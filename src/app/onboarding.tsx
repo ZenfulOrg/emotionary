@@ -63,6 +63,7 @@ import { findWord, useContentStore } from '@/content/store';
 import { sortedNotifTimes, useUserStore, type NotifTime } from '@/store/userStore';
 import { layout, levelPalettes, planets, space, type, type GroundName } from '@/theme/tokens';
 import { setPaywallPlacement, track } from '@/analytics/track';
+import { askToTrack, logMetaStep } from '@/ads/meta';
 
 const PAGES = [
   'welcome',
@@ -150,6 +151,7 @@ export default function OnboardingScreen() {
   const authForm = useAuthForm({
     initialMode: 'create',
     onComplete: () => {
+      logMetaStep('registration');
       setAccountComplete(true);
       goNext();
     },
@@ -165,6 +167,7 @@ export default function OnboardingScreen() {
       void getAuthAccount()
         .then((account) => {
           if (!active || !account) return;
+          logMetaStep('registration');
           setAccountComplete(true);
           goNext();
         })
@@ -176,8 +179,11 @@ export default function OnboardingScreen() {
   const finish = () => {
     successHaptic();
     track('onboarding_completed', { reminder_count: notifTimes.length, account: accountComplete });
+    logMetaStep('onboarding_done');
     completeOnboarding();
     router.replace('/');
+    // Apple's tracking question, once, now that onboarding is behind them.
+    void askToTrack();
   };
 
   const enableAndContinue = async () => {

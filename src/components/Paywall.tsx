@@ -8,6 +8,7 @@ import { loadProducts, PRODUCT_IDS, purchasePlan, restorePurchases, type Plan } 
 import { GroundProvider } from '@/theme/ground';
 import { brand, space } from '@/theme/tokens';
 import { currentPaywallPlacement, track } from '@/analytics/track';
+import { logMetaStep } from '@/ads/meta';
 
 
 const PLANS: Record<Plan, { title: string; body: string; eyebrow?: string }> = {
@@ -52,6 +53,7 @@ export function usePlanPurchase(onPurchased: () => void) {
     lightImpactHaptic();
     const placement = currentPaywallPlacement();
     track('purchase_started', { product: plan, placement });
+    logMetaStep('checkout', { content_id: PRODUCT_IDS[plan] });
     try {
       const result = await purchasePlan(plan);
       track(result.status === 'cancelled' ? 'purchase_failed' : 'purchase_completed', {

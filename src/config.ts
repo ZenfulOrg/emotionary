@@ -34,7 +34,15 @@ export const GOOGLE_IOS_CLIENT_ID =
 export const GOOGLE_WEB_CLIENT_ID =
   '474338681804-htrjd1t7n63ghe3unv66ltvef01oeusg.apps.googleusercontent.com';
 
-export const syncEnabled = SUPABASE_URL.length > 0 && SUPABASE_PUBLISHABLE_KEY.length > 0;
+/**
+ * Meta app "Emotionary" (Emotionary business portfolio, ad account
+ * 2039866396706147), for ads measurement. The app id and client token are
+ * meant to ship inside the app; they are not secrets. Empty turns Meta off.
+ * The native SDK reads them from app.json (react-native-fbsdk-next plugin).
+ */
+export const META_APP_ID = '';
+
+export const syncEnabled =SUPABASE_URL.length > 0 && SUPABASE_PUBLISHABLE_KEY.length > 0;
 
 /**
  * RevenueCat public SDK keys (safe to ship; they are write-only identifiers).

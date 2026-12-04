@@ -124,6 +124,18 @@ export async function setCustomerAttributes(attributes: Record<string, string>) 
   await Purchases.setAttributes(attributes);
 }
 
+/**
+ * Device ids RevenueCat needs to send purchases to Meta Ads: Meta's anonymous
+ * app id and the store's device identifiers (RevenueCat reads the iPhone
+ * advertising id only when the person allowed tracking).
+ */
+export async function shareAdIdentifiers(metaAnonymousId: string | null) {
+  if (!ready) return;
+  configure();
+  if (metaAnonymousId) await Purchases.setFBAnonymousID(metaAnonymousId);
+  await Purchases.collectDeviceIdentifiers();
+}
+
 export function observePurchases() {
   if (!ready) return () => {};
   configure();

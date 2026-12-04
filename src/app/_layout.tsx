@@ -31,6 +31,7 @@ import { reportDeviceStatus } from '@/telemetry/deviceStatus';
 import { refreshDailyWordWidget } from '@/widgets/timeline';
 import { track } from '@/analytics/track';
 import { syncCustomerAttributes } from '@/analytics/customer';
+import { askToTrack, startMetaAds } from '@/ads/meta';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotificationHandler();
@@ -272,6 +273,11 @@ export default function RootLayout() {
     const cancelLaunch = whenAccessResolved(() => {
       track('app_opened', { source: 'launch' });
       void syncCustomerAttributes();
+      // Meta ads measurement. People who finished onboarding before Meta was
+      // added get Apple's tracking question once, on this launch.
+      void startMetaAds().then(() => {
+        if (useUserStore.getState().onboarded) void askToTrack();
+      });
     });
     let previous = AppState.currentState;
     const sub = AppState.addEventListener('change', (state) => {
